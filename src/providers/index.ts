@@ -9,13 +9,15 @@ const providers: Record<string, () => Provider> = {
         process.env.OPENAI_NAME ?? "OpenAI",
         process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1",
         process.env.OPENAI_API_KEY ?? "",
-        process.env.OPENAI_DEFAULT_MODEL ?? "gpt-4o"
+        process.env.OPENAI_DEFAULT_MODEL ?? "gpt-4o",
+        Number(process.env.OPENAI_MAX_TOKENS ?? 16384)
     ),
     groq: () => createOpenai(
         "Groq",
         process.env.GROQ_BASE_URL ?? "https://api.groq.com/openai/v1",
         process.env.GROQ_API_KEY ?? "",
-        process.env.GROQ_DEFAULT_MODEL ?? "openai/gpt-oss-20b"
+        process.env.GROQ_DEFAULT_MODEL ?? "openai/gpt-oss-20b",
+        Number(process.env.GROQ_MAX_TOKENS ?? 0)
     ),
 };
 

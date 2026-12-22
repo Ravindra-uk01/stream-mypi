@@ -28,8 +28,8 @@ export type StreamEvent =
 export type StreamOptions = {
   messages: Message[];
   model: string;
-  system?: string;
-  tools?:ToolSpec[]
+  system?: string | undefined;
+  tools?: ToolSpec[] | undefined;
 };
 
 export interface Provider {
